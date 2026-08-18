@@ -1,0 +1,817 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.9), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(220, 210, 255, 0.35), transparent 30%),
+        #e9e5df;
+    color: #18171c;
+    font-family: "Courier New", monospace;
+    overflow-x: hidden;
+}
+
+/* ========================================= */
+/* BOOT SCREEN */
+/* ========================================= */
+
+#bootScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111015;
+    color: #f5f2eb;
+}
+
+.boot-window {
+    width: min(620px, 90%);
+    border: 1px solid #77717d;
+    background: #18171d;
+    box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.3);
+}
+
+.boot-title {
+    padding: 10px 14px;
+    background: #d8d3dc;
+    color: #15131a;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.boot-content {
+    padding: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.boot-content p {
+    margin: 7px 0;
+}
+
+.boot-status span {
+    color: #9dffb0;
+}
+
+.boot-bar {
+    width: 100%;
+    height: 15px;
+    margin: 25px 0;
+    border: 1px solid #77717d;
+    padding: 2px;
+}
+
+#bootProgress {
+    width: 0%;
+    height: 100%;
+    background: #f5f2eb;
+    transition: width 0.15s linear;
+}
+
+/* ========================================= */
+/* MAIN APP */
+/* ========================================= */
+
+#app {
+    width: min(1400px, 94%);
+    margin: auto;
+    padding: 20px 0 50px;
+}
+
+/* ========================================= */
+/* TOP BAR */
+/* ========================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid #242127;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 5px 5px 0 #242127;
+}
+
+.logo {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    margin: 0 5px;
+    opacity: 0.5;
+}
+
+.system-status {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ========================================= */
+/* HERO */
+/* ========================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+    margin-top: 35px;
+    min-height: 440px;
+}
+
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+    border: 1px solid #242127;
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: 9px 9px 0 #242127;
+}
+
+.eyebrow {
+    margin: 0 0 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(65px, 10vw, 145px);
+    line-height: 0.78;
+    letter-spacing: -8px;
+}
+
+.hero h1 span {
+    font-style: italic;
+    font-weight: normal;
+}
+
+.hero-description {
+    max-width: 500px;
+    margin-top: 40px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ========================================= */
+/* COUNTDOWN */
+/* ========================================= */
+
+.countdown-window {
+    align-self: center;
+    border: 1px solid #242127;
+    background: #17151a;
+    color: #f5f2eb;
+    box-shadow: 10px 10px 0 #242127;
+}
+
+.window-header,
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 13px;
+    border-bottom: 1px solid #55505a;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.window-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.window-buttons span {
+    opacity: 0.7;
+}
+
+.countdown-content {
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.countdown-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.7;
+}
+
+#countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 35px 0;
+}
+
+#countdown > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#countdown strong {
+    font-size: clamp(27px, 4vw, 48px);
+    font-weight: normal;
+    letter-spacing: -2px;
+}
+
+#countdown small {
+    margin-top: 6px;
+    font-size: 8px;
+    opacity: 0.55;
+}
+
+#countdown > span {
+    font-size: 25px;
+    opacity: 0.5;
+    margin-bottom: 15px;
+}
+
+.countdown-date {
+    margin: 0;
+    font-size: 9px;
+    letter-spacing: 2px;
+    opacity: 0.6;
+}
+
+/* ========================================= */
+/* SECTIONS */
+/* ========================================= */
+
+.progress-section,
+.page-section {
+    margin-top: 70px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.section-heading > div {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+}
+
+.section-number {
+    font-size: 10px;
+    opacity: 0.5;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 3px;
+}
+
+.small-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}
+
+/* ========================================= */
+/* PROGRESS BAR */
+/* ========================================= */
+
+.progress-bar {
+    height: 27px;
+    padding: 4px;
+    border: 1px solid #242127;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: #242127;
+    transition: width 0.5s ease;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.progress-info b {
+    font-weight: bold;
+}
+
+/* ========================================= */
+/* NAVIGATION */
+/* ========================================= */
+
+.archive-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 60px;
+}
+
+.nav-button {
+    padding: 11px 17px;
+    border: 1px solid #242127;
+    background: transparent;
+    color: #242127;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: #242127;
+    color: #f5f2eb;
+}
+
+/* ========================================= */
+/* PAGE SECTIONS */
+/* ========================================= */
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* ========================================= */
+/* PHASES */
+/* ========================================= */
+
+.phase {
+    margin-bottom: 55px;
+}
+
+.phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #242127;
+    margin-bottom: 15px;
+}
+
+.phase-header span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    opacity: 0.55;
+}
+
+.phase-header h3 {
+    margin: 5px 0 0;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.phase-header p {
+    margin: 0;
+    font-size: 9px;
+    opacity: 0.5;
+}
+
+/* ========================================= */
+/* MOVIE CARDS */
+/* ========================================= */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.movie-card {
+    position: relative;
+    min-height: 220px;
+    padding: 18px;
+    border: 1px solid #242127;
+    background: rgba(255, 255, 255, 0.48);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.movie-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 #242127;
+}
+
+.movie-card.watched {
+    background: #242127;
+    color: #f5f2eb;
+}
+
+.movie-number {
+    font-size: 9px;
+    opacity: 0.5;
+}
+
+.movie-card h4 {
+    margin: 28px 0 7px;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.movie-year {
+    font-size: 9px;
+    opacity: 0.55;
+}
+
+.movie-description {
+    margin-top: 18px;
+    font-size: 9px;
+    line-height: 1.6;
+    opacity: 0.7;
+}
+
+.movie-actions {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+}
+
+.watch-button {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.watch-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.watched-label {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* ========================================= */
+/* NOTES */
+/* ========================================= */
+
+.notes-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 20px;
+}
+
+.notes-editor,
+.notes-list {
+    border: 1px solid #242127;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.notes-editor {
+    min-height: 400px;
+}
+
+.notes-editor input,
+.notes-editor textarea {
+    display: block;
+    width: calc(100% - 30px);
+    margin: 15px;
+    border: 1px solid #77717d;
+    background: rgba(255, 255, 255, 0.4);
+    color: #18171c;
+    font-family: inherit;
+    outline: none;
+}
+
+.notes-editor input {
+    padding: 12px;
+}
+
+.notes-editor textarea {
+    height: 230px;
+    padding: 12px;
+    resize: vertical;
+}
+
+.notes-editor button {
+    margin: 0 15px 15px;
+    padding: 10px 15px;
+    border: 1px solid #242127;
+    background: #242127;
+    color: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.note {
+    padding: 20px;
+    border-bottom: 1px solid #aaa5ad;
+}
+
+.note:last-child {
+    border-bottom: none;
+}
+
+.note h3 {
+    margin: 0 0 5px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.note-date {
+    font-size: 8px;
+    opacity: 0.5;
+}
+
+.note p {
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.delete-note {
+    padding: 5px 8px;
+    border: 1px solid #242127;
+    background: transparent;
+    font-family: inherit;
+    font-size: 8px;
+    cursor: pointer;
+}
+
+.empty-state {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.empty-state span {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.empty-state small {
+    margin-top: 10px;
+    font-size: 9px;
+    opacity: 0.5;
+}
+
+/* ========================================= */
+/* PHOTOS */
+/* ========================================= */
+
+.photo-upload {
+    padding: 50px 25px;
+    text-align: center;
+    border: 1px dashed #77717d;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.upload-icon {
+    font-size: 35px;
+}
+
+.photo-upload h3 {
+    margin: 15px 0 8px;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.photo-upload p {
+    font-size: 10px;
+    opacity: 0.6;
+}
+
+.upload-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 11px 18px;
+    border: 1px solid #242127;
+    background: #242127;
+    color: #fff;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.upload-button input {
+    display: none;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.photo-item {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid #242127;
+    background: #242127;
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.delete-photo {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 4px 7px;
+    border: 1px solid #fff;
+    background: #242127;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ========================================= */
+/* ABOUT */
+/* ========================================= */
+
+.about-window {
+    max-width: 750px;
+    margin: auto;
+    border: 1px solid #242127;
+    background: #17151a;
+    color: #f5f2eb;
+}
+
+.about-content {
+    padding: 35px;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.about-content h3 {
+    margin: 10px 0 25px;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: normal;
+}
+
+.archive-divider {
+    margin: 30px 0;
+    text-align: center;
+    letter-spacing: 10px;
+    opacity: 0.5;
+}
+
+.small-text {
+    font-size: 9px;
+    opacity: 0.7;
+}
+
+/* ========================================= */
+/* FOOTER */
+/* ========================================= */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 80px;
+    padding-top: 15px;
+    border-top: 1px solid #242127;
+    font-size: 8px;
+    letter-spacing: 1px;
+    opacity: 0.5;
+}
+
+/* ========================================= */
+/* MOBILE / TABLET */
+/* ========================================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-left {
+        min-height: 380px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .notes-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    #app {
+        width: 92%;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .hero {
+        margin-top: 20px;
+    }
+
+    .hero-left {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: -5px;
+    }
+
+    .countdown-content {
+        padding: 30px 12px;
+    }
+
+    #countdown {
+        gap: 5px;
+    }
+
+    #countdown strong {
+        font-size: 23px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .progress-info {
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .phase-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

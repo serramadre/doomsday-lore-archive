@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOOMSDAY // LORE ARCHIVE</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- BOOT SCREEN -->
+    <!-- ============================= -->
+
+    <div id="bootScreen">
+
+        <div class="boot-window">
+
+            <div class="boot-title">
+                DOOMSDAY // LORE ARCHIVE
+            </div>
+
+            <div class="boot-content">
+
+                <p>INITIALIZING ARCHIVE...</p>
+                <p id="bootText">LOADING MARVEL DATABASE...</p>
+
+                <div class="boot-bar">
+                    <div id="bootProgress"></div>
+                </div>
+
+                <p class="boot-status">
+                    SYSTEM STATUS:
+                    <span>ONLINE</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- MAIN WEBSITE -->
+    <!-- ============================= -->
+
+    <main id="app">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="logo">
+                DOOMSDAY<span>//</span>ARCHIVE
+            </div>
+
+            <div class="system-status">
+                ● SYSTEM ONLINE
+            </div>
+
+        </header>
+
+
+        <!-- ============================= -->
+        <!-- HERO / COUNTDOWN -->
+        <!-- ============================= -->
+
+        <section class="hero">
+
+            <div class="hero-left">
+
+                <p class="eyebrow">
+                    PROJECT: AVENGERS // DOOMSDAY
+                </p>
+
+                <h1>
+                    LORE<br>
+                    <span>ARCHIVE</span>
+                </h1>
+
+                <p class="hero-description">
+                    A little archive for two people trying to
+                    survive the Marvel Cinematic Universe.
+                </p>
+
+            </div>
+
+
+            <div class="countdown-window">
+
+                <div class="window-header">
+
+                    <span>DOOMSDAY_COUNTDOWN.exe</span>
+
+                    <div class="window-buttons">
+                        <span>_</span>
+                        <span>□</span>
+                        <span>×</span>
+                    </div>
+
+                </div>
+
+                <div class="countdown-content">
+
+                    <p class="countdown-label">
+                        TIME UNTIL DOOMSDAY
+                    </p>
+
+                    <div id="countdown">
+                        <div>
+                            <strong id="days">000</strong>
+                            <small>DAYS</small>
+                        </div>
+
+                        <span>:</span>
+
+                        <div>
+                            <strong id="hours">00</strong>
+                            <small>HOURS</small>
+                        </div>
+
+                        <span>:</span>
+
+                        <div>
+                            <strong id="minutes">00</strong>
+                            <small>MIN</small>
+                        </div>
+
+                        <span>:</span>
+
+                        <div>
+                            <strong id="seconds">00</strong>
+                            <small>SEC</small>
+                        </div>
+                    </div>
+
+                    <p class="countdown-date">
+                        TARGET: AVENGERS: DOOMSDAY
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- PROGRESS -->
+        <!-- ============================= -->
+
+        <section class="progress-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">01</span>
+                    <h2>LORE PROGRESS</h2>
+                </div>
+
+                <span id="progressText">
+                    0 / 0 WATCHED
+                </span>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div id="progressFill"></div>
+
+            </div>
+
+
+            <div class="progress-info">
+
+                <span>
+                    <b id="progressPercent">0%</b>
+                    COMPLETE
+                </span>
+
+                <span>
+                    CURRENTLY WATCHING:
+                    <b id="currentMovie">NOTHING YET</b>
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- NAVIGATION -->
+        <!-- ============================= -->
+
+        <nav class="archive-nav">
+
+            <button class="nav-button active" data-section="movies">
+                🎬 MOVIES
+            </button>
+
+            <button class="nav-button" data-section="notes">
+                📝 NOTES
+            </button>
+
+            <button class="nav-button" data-section="photos">
+                📸 WATCH PHOTOS
+            </button>
+
+            <button class="nav-button" data-section="about">
+                💿 ARCHIVE INFO
+            </button>
+
+        </nav>
+
+
+        <!-- ============================= -->
+        <!-- MOVIES SECTION -->
+        <!-- ============================= -->
+
+        <section id="movies" class="page-section active">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">02</span>
+                    <h2>WATCH LIST</h2>
+                </div>
+
+                <span class="small-label">
+                    MARVEL LORE DATABASE
+                </span>
+
+            </div>
+
+
+            <!-- PHASE ONE -->
+
+            <div class="phase">
+
+                <div class="phase-header">
+
+                    <div>
+                        <span>PHASE 01</span>
+                        <h3>THE BEGINNING</h3>
+                    </div>
+
+                    <p>
+                        THE STORY STARTS HERE
+                    </p>
+
+                </div>
+
+
+                <div class="movie-grid" id="phaseOneMovies">
+
+                    <!-- MOVIES WILL BE GENERATED BY JS -->
+
+                </div>
+
+            </div>
+
+
+            <!-- PHASE TWO -->
+
+            <div class="phase">
+
+                <div class="phase-header">
+
+                    <div>
+                        <span>PHASE 02</span>
+                        <h3>THE AVENGERS</h3>
+                    </div>
+
+                    <p>
+                        THINGS GET COMPLICATED
+                    </p>
+
+                </div>
+
+
+                <div class="movie-grid" id="phaseTwoMovies">
+
+                    <!-- MOVIES WILL BE GENERATED BY JS -->
+
+                </div>
+
+            </div>
+
+
+            <!-- PHASE THREE -->
+
+            <div class="phase">
+
+                <div class="phase-header">
+
+                    <div>
+                        <span>PHASE 03</span>
+                        <h3>INFINITY</h3>
+                    </div>
+
+                    <p>
+                        THE LORE GETS SERIOUS
+                    </p>
+
+                </div>
+
+
+                <div class="movie-grid" id="phaseThreeMovies">
+
+                    <!-- MOVIES WILL BE GENERATED BY JS -->
+
+                </div>
+
+            </div>
+
+
+            <!-- PHASE FOUR -->
+
+            <div class="phase">
+
+                <div class="phase-header">
+
+                    <div>
+                        <span>PHASE 04</span>
+                        <h3>MULTIVERSE</h3>
+                    </div>
+
+                    <p>
+                        REALITY IS FALLING APART
+                    </p>
+
+                </div>
+
+
+                <div class="movie-grid" id="phaseFourMovies">
+
+                    <!-- MOVIES WILL BE GENERATED BY JS -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- NOTES SECTION -->
+        <!-- ============================= -->
+
+        <section id="notes" class="page-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">03</span>
+                    <h2>LORE NOTES</h2>
+                </div>
+
+                <span class="small-label">
+                    PRIVATE ARCHIVE
+                </span>
+
+            </div>
+
+
+            <div class="notes-layout">
+
+                <div class="notes-editor">
+
+                    <div class="terminal-header">
+                        NEW_NOTE.txt
+                    </div>
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        placeholder="NOTE TITLE..."
+                    >
+
+                    <textarea
+                        id="noteContent"
+                        placeholder="write your thoughts here..."
+                    ></textarea>
+
+                    <button id="saveNote">
+                        + SAVE NOTE
+                    </button>
+
+                </div>
+
+
+                <div class="notes-list" id="notesList">
+
+                    <div class="empty-state">
+
+                        <span>✦</span>
+
+                        <p>
+                            NO NOTES YET.
+                        </p>
+
+                        <small>
+                            Your lore discoveries will appear here.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- PHOTOS SECTION -->
+        <!-- ============================= -->
+
+        <section id="photos" class="page-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">04</span>
+                    <h2>WATCH PHOTOS</h2>
+                </div>
+
+                <span class="small-label">
+                    OUR LITTLE ARCHIVE
+                </span>
+
+            </div>
+
+
+            <div class="photo-upload">
+
+                <div class="upload-icon">
+                    📷
+                </div>
+
+                <h3>
+                    ADD A MOVIE NIGHT
+                </h3>
+
+                <p>
+                    Save little pieces of every movie we watch together.
+                </p>
+
+                <label class="upload-button">
+
+                    + ADD PHOTOS
+
+                    <input
+                        type="file"
+                        id="photoInput"
+                        accept="image/*"
+                        multiple
+                    >
+
+                </label>
+
+            </div>
+
+
+            <div
+                id="photoGallery"
+                class="photo-gallery"
+            >
+
+                <div class="empty-state">
+
+                    <span>♡</span>
+
+                    <p>
+                        NO MEMORIES YET.
+                    </p>
+
+                    <small>
+                        Your movie nights will live here.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- ABOUT -->
+        <!-- ============================= -->
+
+        <section id="about" class="page-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-number">05</span>
+                    <h2>ARCHIVE INFO</h2>
+                </div>
+
+            </div>
+
+
+            <div class="about-window">
+
+                <div class="terminal-header">
+                    README.txt
+                </div>
+
+                <div class="about-content">
+
+                    <p>
+                        THIS ARCHIVE BELONGS TO:
+                    </p>
+
+                    <h3>
+                        BLAISE + KENT
+                    </h3>
+
+                    <p>
+                        Created for two people who decided
+                        catching up with the entire Marvel
+                        Cinematic Universe was somehow a
+                        reasonable idea.
+                    </p>
+
+                    <p>
+                        Every movie watched, every stupid
+                        theory, every note and every little
+                        movie-night memory belongs here.
+                    </p>
+
+                    <div class="archive-divider">
+                        ✦ ✦ ✦
+                    </div>
+
+                    <p class="small-text">
+                        ARCHIVE STATUS:
+                        <strong>ACTIVE</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- FOOTER -->
+        <!-- ============================= -->
+
+        <footer>
+
+            <span>
+                DOOMSDAY // LORE ARCHIVE
+            </span>
+
+            <span>
+                MADE FOR TWO ♡
+            </span>
+
+            <span>
+                © 2026
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
